@@ -1,12 +1,12 @@
 #include <Library/MemoryMapLib.h>
 
 /*
- * OPPO Pad 5 Pro (OPD2511 CN, SM8850P / canoe, 16 GB RAM baseline).
+ * OPPO Pad 5 Pro (OPD2511 CN, SM8850P / canoe, 16 GB RAM / 512 GB UFS 4.1 target).
  * Global variant: OPD2512.
  *
- * Inherited from sister device OnePlus Pad 3 Pro (OPD2513 / uefi-iceland@76af4c5).
- * IMPORTANT: Replace High_RAM and reserved regions with live OPD2511 /proc/iomem & FDT
- * values before booting on hardware, especially for 8 GB / 12 GB RAM variants.
+ * Inherited from sister device OnePlus Pad 3 Pro (OPD2513 / uefi-iceland@4972f097).
+ * IMPORTANT: Re-verify High_RAM and reserved regions against live OPD2511 /proc/iomem & FDT
+ * before booting on hardware (and adjust if running on 8 GB / 12 GB RAM variants).
  */
 STATIC
 EFI_MEMORY_REGION_DESCRIPTOR
@@ -50,8 +50,13 @@ gMemoryDescriptor[] = {
   {"Display_Reserved",   0xFC800000, 0x02B00000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_THROUGH_XN},
   {"LLCC_LPI",           0xFF800000, 0x00800000, AddMem, MEM_RES, UNCACHEABLE, Reserv, UNCACHED_UNBUFFERED_XN},
 
-  // High DDR Region (64-bit, inherited 12 GiB span from sister OPD2513 16 GB baseline; re-verify on OPD2511!)
-  {"High_RAM",           0x8C0000000ULL, 0x300000000ULL, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
+  // High DDR Regions (64-bit, synced from sister OPD2513 uefi-iceland@4972f097, 16 GB LPDDR5X; re-verify on OPD2511!)
+  // 0x880000000..0x885FFFFFF (96 MiB) is lcp_dare_region; 0x886000000..0x8AF6FCFFF is clean System RAM (662.9 MiB)
+  {"High_RAM_Low1",      0x886000000ULL, 0x0296F0000ULL, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
+  // 0x8B0000000..0x8B64FFFFF is clean System RAM (101 MiB)
+  {"High_RAM_Low2",      0x8B0000000ULL, 0x006500000ULL, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
+  // 0x8C0000000..0xBFFDA0000 (13309.6 MiB, leaves 124 KiB margin below 0xBFFDBF000 firmware reserve)
+  {"High_RAM",           0x8C0000000ULL, 0x33FDA0000ULL, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
 
   // Other Memory Regions
   {"IMEM_Cookie_Base",   0x14680000, 0x00001000, AddDev, MMAP_IO, INITIALIZED, Conv,   NS_DEVICE},

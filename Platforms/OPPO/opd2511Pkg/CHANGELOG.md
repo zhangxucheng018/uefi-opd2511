@@ -8,7 +8,7 @@
 
 | 本地分支 / 基线 | 上游远端 | 当前 `upstream/iceland` HEAD | 状态 |
 | --- | --- | --- | --- |
-| `opd2511`（分叉自 `76af4c5b`，完整 4994 条历史） | `UniXNU/uefi-iceland` (`iceland`) | `4972f097` | 线性落后 **1** 条待评估提交 |
+| `opd2511`（分叉自 `76af4c5b`，已合入至 `4972f097`，完整历史） | `UniXNU/uefi-iceland` (`iceland`) | `4972f097` | **已与上游对齐（0 条落后）** |
 
 ---
 
@@ -18,15 +18,14 @@
 | --- | --- | --- | --- | --- |
 | 2026-12-29 | `df02ef9` | `uefi-iceland@76af4c5b` | 初始化平台包（原命名 `opd2512Pkg`）与配置文件，并补全完整历史（`unshallow`） | SMBIOS 改为 `OPPO / Pad 5 Pro`，复用 `Platforms/OnePlus/icelandPkg/Drivers/Opd2513UfsLogDxe` 与临时 FDT 引用 |
 | 2026-12-29 | `f6209dd` | `upstream/iceland` fetched -> `4972f097` | 新增 `CHANGELOG.md` 并更新 `README.md` 链接 | 文档更新 |
-| 2026-12-29 | *(本提交)* | `uefi-iceland@76af4c5b` | 将仓库、分支、平台包 `opd2512Pkg`、`opd2512.{dec,dsc,fdf}` 及 `Resources/Configs/opd2512.toml` 重命名为国行版 `opd2511`（保留 `OPD2512` 作为海外版说明） | `PLATFORM_GUID`、`FvNameGuid` 与 `MemoryMapLib`/`ConfigurationMapLib` 的 `FILE_GUID` 尾段更新为 `25110001`；`PcdUniXNUDeviceModel="opd2511"` |
+| 2026-12-29 | `b0c1ccf` | `uefi-iceland@76af4c5b` | 将仓库、分支、平台包 `opd2512Pkg`、`opd2512.{dec,dsc,fdf}` 及 `Resources/Configs/opd2512.toml` 重命名为国行版 `opd2511`（保留 `OPD2512` 作为海外版说明） | `PLATFORM_GUID`、`FvNameGuid` 与 `MemoryMapLib`/`ConfigurationMapLib` 的 `FILE_GUID` 尾段更新为 `25110001`；`PcdUniXNUDeviceModel="opd2511"` |
+| 2026-12-29 | *(本提交)* | `uefi-iceland@4972f097` | 合入 `upstream/iceland`（`iceland: expose full 16GB LPDDR5X memory map regions`），同步更新 `opd2511Pkg/Library/MemoryMapLib/MemoryMapLib.c`（目标机确认为 **16 GB RAM / 512 GB UFS 4.1**） | 保留 `High_RAM_Low1`、`High_RAM_Low2` 与 `High_RAM`（`0x8C0000000 + 0x33FDA0000`）三段 16 GB 映射；实机启动前仍需用 `OPD2511` `/proc/iomem` 与 FDT 复核 |
 
 ---
 
 ## 3. 待同步：上游 `upstream/iceland` 新增提交（未合入）
 
-| 日期 | 提交 | 变更摘要 | 备注 |
-| --- | --- | --- | --- |
-| 2026-12-27 | `4972f097` | `iceland: expose full 16GB LPDDR5X memory map regions` | **仅适用于 16 GB RAM 版本**；确认目标 `OPD2511` 实机内存容量及 `/proc/iomem` 后再合入并同步更新 `opd2511Pkg/Library/MemoryMapLib/MemoryMapLib.c` |
+无（当前已同步至 `4972f097`）。
 
 ---
 
@@ -34,6 +33,7 @@
 
 | 日期 | 提交 | 变更摘要 |
 | --- | --- | --- |
+| 2026-12-27 | `4972f097` | iceland: expose full 16GB LPDDR5X memory map regions |
 | 2026-12-01 | `76af4c5b` | iceland: add verified Core-5 PSCI Guardian watchdog (zero-900E) and fix APRIORI icelandPkg path |
 | 2026-12-01 | `deeead0d` | Rename UEFI platform package from opd2513Pkg to icelandPkg |
 | 2026-12-01 | `e90dcf29` | opd2513: bind UEFI_DRIVER to AdvancedLogger for full DARWINBOOT logs and disable Gunyah WDT bite (900E) |
