@@ -2,7 +2,7 @@
 
 Mu-Silicium + UniXNU UEFI platform package for **OPPO Pad 5 Pro (`OPD2512` / SM8850P)**, paired with [`UniXNU-opd2512`](https://github.com/zhangxucheng018/UniXNU-opd2512).
 
-- Forked from sister OnePlus Pad 3 Pro (`uefi-iceland` branch `iceland` @ `76af4c5`, remote `upstream`).
+- Forked from sister OnePlus Pad 3 Pro (`uefi-iceland` branch `iceland` @ `76af4c5`, remote `upstream`). See [CHANGELOG.md](CHANGELOG.md) for the sync baseline, inherited commits, and pending upstream commits.
 - Keeps `Platforms/OnePlus/icelandPkg/` intact so `git fetch upstream && git merge upstream/iceland` cleanly updates the shared `Opd2513UfsLogDxe` driver.
 - **Sync updates**:
   ```sh
