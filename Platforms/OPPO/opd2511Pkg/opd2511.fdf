@@ -1,6 +1,6 @@
 ##
-#  OPPO Pad 5 Pro (OPD2512, SM8850P) Mu-Silicium + UniXNU FDF
-#  Forked from sister OnePlus Pad 3 Pro (OPD2513 / uefi-iceland@76af4c5).
+#  OPPO Pad 5 Pro CN (OPD2511, SM8850P) Mu-Silicium + UniXNU FDF
+#  Forked from sister OnePlus Pad 3 Pro (OPD2513 / uefi-iceland@76af4c5). Global variant: OPD2512.
 #
 #  SPDX-License-Identifier: BSD-2-Clause-Patent
 ##
@@ -18,7 +18,7 @@ gArmTokenSpaceGuid.PcdFvBaseAddress|gArmTokenSpaceGuid.PcdFvSize
 FV = FVMAIN_COMPACT
 
 [FV.FvMain]
-FvNameGuid         = 8E91C4D2-30B5-4C12-9F88-251200000001
+FvNameGuid         = 8E91C4D2-30B5-4C12-9F88-251100000001
 BlockSize          = 0x1000
 NumBlocks          = 0
 FvAlignment        = 8
@@ -53,7 +53,7 @@ READ_LOCK_STATUS   = TRUE
   # IORT DT
   INF QcomPkg/Drivers/IortDtDxe/IortDtDxe.inf
 
-  # Device Tree (TEMPORARY sister OPD2513 FDT; replace with live OPD2512 /sys/firmware/fdt after Phase 0!)
+  # Device Tree (TEMPORARY sister OPD2513 FDT; replace with live OPD2511 /sys/firmware/fdt after Phase 0!)
   INF EmbeddedPkg/Drivers/DtPlatformDxe/DtPlatformDxe.inf
   FILE FREEFORM = 25462CDA-221F-47DF-AC1D-259CFAA4E326 {
     SECTION RAW = icelandPkg/FdtBlob/kaanapali-oneplus-iceland.dtb

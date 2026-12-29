@@ -1,7 +1,0 @@
-Temporary DTB reference:
-opd2512.fdf currently references sister OnePlus Pad 3 Pro (OPD2513) FDT at
-  Platforms/OnePlus/icelandPkg/FdtBlob/kaanapali-oneplus-iceland.dtb
-so that no duplicate 1.85 MiB binary blob is added to Git.
-
-Replace with a live OPPO Pad 5 Pro (OPD2512) /sys/firmware/fdt dump after Phase 0
-and update opd2512.fdf accordingly.

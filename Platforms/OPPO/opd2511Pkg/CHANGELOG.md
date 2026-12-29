@@ -1,6 +1,6 @@
-# CHANGELOG — `uefi-opd2512` 与上游 `uefi-iceland` 同步更新日志
+# CHANGELOG — `uefi-opd2511` 与上游 `uefi-iceland` 同步更新日志
 
-记录 **OPPO Pad 5 Pro（`OPD2512`）** 的 `opd2512Pkg` 与上游 [`UniXNU/uefi-iceland`](https://github.com/UniXNU/uefi-iceland)（`upstream/iceland`）的同步基线、已继承提交与待同步提交。
+记录 **OPPO Pad 5 Pro 国行版（`OPD2511`；海外版为 `OPD2512`）** 的 `opd2511Pkg` 与上游 [`UniXNU/uefi-iceland`](https://github.com/UniXNU/uefi-iceland)（`upstream/iceland`）的同步基线、已继承提交与待同步提交。
 
 ---
 
@@ -8,16 +8,17 @@
 
 | 本地分支 / 基线 | 上游远端 | 当前 `upstream/iceland` HEAD | 状态 |
 | --- | --- | --- | --- |
-| `opd2512`（分叉自 `76af4c5b`，完整 4994 条历史） | `UniXNU/uefi-iceland` (`iceland`) | `4972f097` | 线性落后 **1** 条待评估提交 |
+| `opd2511`（分叉自 `76af4c5b`，完整 4994 条历史） | `UniXNU/uefi-iceland` (`iceland`) | `4972f097` | 线性落后 **1** 条待评估提交 |
 
 ---
 
-## 2. `opd2512` 同步操作记录
+## 2. `opd2511` 同步操作记录
 
-| 日期 | `opd2512` 提交 | 对应 `upstream` 基线 | 变更内容 | `OPD2512` 本地适配差异 |
+| 日期 | `opd2511` 提交 | 对应 `upstream` 基线 | 变更内容 | `OPD2511` 本地适配差异 |
 | --- | --- | --- | --- | --- |
-| 2026-12-29 | `df02ef9` | `uefi-iceland@76af4c5b` | 初始化 `Platforms/OPPO/opd2512Pkg/` 与 `Resources/Configs/opd2512.toml`，并补全完整历史（`unshallow`） | SMBIOS 改为 `OPPO / Pad 5 Pro / OPD2512`，`PcdUniXNUDeviceModel="opd2512"`；复用 `Platforms/OnePlus/icelandPkg/Drivers/Opd2513UfsLogDxe` 与临时 FDT 引用 |
-| 2026-12-29 | *(本提交)* | `upstream/iceland` fetched -> `4972f097` | 新增 `opd2512Pkg/CHANGELOG.md` 并更新 `README.md` 链接 | 文档更新 |
+| 2026-12-29 | `df02ef9` | `uefi-iceland@76af4c5b` | 初始化平台包（原命名 `opd2512Pkg`）与配置文件，并补全完整历史（`unshallow`） | SMBIOS 改为 `OPPO / Pad 5 Pro`，复用 `Platforms/OnePlus/icelandPkg/Drivers/Opd2513UfsLogDxe` 与临时 FDT 引用 |
+| 2026-12-29 | `f6209dd` | `upstream/iceland` fetched -> `4972f097` | 新增 `CHANGELOG.md` 并更新 `README.md` 链接 | 文档更新 |
+| 2026-12-29 | *(本提交)* | `uefi-iceland@76af4c5b` | 将仓库、分支、平台包 `opd2512Pkg`、`opd2512.{dec,dsc,fdf}` 及 `Resources/Configs/opd2512.toml` 重命名为国行版 `opd2511`（保留 `OPD2512` 作为海外版说明） | `PLATFORM_GUID`、`FvNameGuid` 与 `MemoryMapLib`/`ConfigurationMapLib` 的 `FILE_GUID` 尾段更新为 `25110001`；`PcdUniXNUDeviceModel="opd2511"` |
 
 ---
 
@@ -25,7 +26,7 @@
 
 | 日期 | 提交 | 变更摘要 | 备注 |
 | --- | --- | --- | --- |
-| 2026-12-27 | `4972f097` | `iceland: expose full 16GB LPDDR5X memory map regions` | **仅适用于 16 GB RAM 版本**；确认目标 `OPD2512` 实机内存容量及 `/proc/iomem` 后再合入并同步更新 `opd2512Pkg/Library/MemoryMapLib/MemoryMapLib.c` |
+| 2026-12-27 | `4972f097` | `iceland: expose full 16GB LPDDR5X memory map regions` | **仅适用于 16 GB RAM 版本**；确认目标 `OPD2511` 实机内存容量及 `/proc/iomem` 后再合入并同步更新 `opd2511Pkg/Library/MemoryMapLib/MemoryMapLib.c` |
 
 ---
 

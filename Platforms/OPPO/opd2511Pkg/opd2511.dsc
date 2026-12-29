@@ -1,20 +1,20 @@
 ##
-#  OPPO Pad 5 Pro (OPD2512, SM8850P) Mu-Silicium + UniXNU DSC
-#  Forked from sister OnePlus Pad 3 Pro (OPD2513 / uefi-iceland@76af4c5).
+#  OPPO Pad 5 Pro CN (OPD2511, SM8850P) Mu-Silicium + UniXNU DSC
+#  Forked from sister OnePlus Pad 3 Pro (OPD2513 / uefi-iceland@76af4c5). Global variant: OPD2512.
 #
 #  SPDX-License-Identifier: BSD-2-Clause-Patent
 ##
 
 [Defines]
-  PLATFORM_NAME                  = opd2512
-  PLATFORM_GUID                  = 7A4C2B91-8D5F-4E2A-9B10-251200000001
+  PLATFORM_NAME                  = opd2511
+  PLATFORM_GUID                  = 7A4C2B91-8D5F-4E2A-9B10-251100000001
   PLATFORM_VERSION               = 0.1
   DSC_SPECIFICATION              = 0x00010005
-  OUTPUT_DIRECTORY               = Build/opd2512Pkg
+  OUTPUT_DIRECTORY               = Build/opd2511Pkg
   SUPPORTED_ARCHITECTURES        = AARCH64
   BUILD_TARGETS                  = RELEASE|DEBUG
   SKUID_IDENTIFIER               = DEFAULT
-  FLASH_DEFINITION               = opd2512Pkg/opd2512.fdf
+  FLASH_DEFINITION               = opd2511Pkg/opd2511.fdf
   USE_CUSTOM_DISPLAY_DRIVER      = 0
 
   # 0 = Pure open-source Mu/EDK2 drivers (keeps ABL continuous splash display active).
@@ -33,24 +33,24 @@
   # DDR Memory
   gArmTokenSpaceGuid.PcdSystemMemoryBase|0x80000000
 
-  # UEFI Stack (inherited from sister OPD2513; verify inside OPD2512 low RAM)
+  # UEFI Stack (inherited from sister OPD2513; verify inside OPD2511 low RAM)
   gArmPlatformTokenSpaceGuid.PcdCPUCoresStackBase|0xC6E0D000
   gArmPlatformTokenSpaceGuid.PcdCPUCorePrimaryStackSize|0x40000
 
-  # SMBIOS (OPPO Pad 5 Pro / OPD2512)
+  # SMBIOS (OPPO Pad 5 Pro CN / OPD2511)
   gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemManufacturer|"OPPO"
   gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemModel|"Pad 5 Pro"
-  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemRetailModel|"OPD2512"
-  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemRetailSku|"OPD2512"
-  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemBoardModel|"OPD2512"
+  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemRetailModel|"OPD2511"
+  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemRetailSku|"OPD2511"
+  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemBoardModel|"OPD2511"
 
-  # Simple Frame Buffer (3392x2400 dual-DSI LCD; confirm panel timing on OPD2512)
+  # Simple Frame Buffer (3392x2400 dual-DSI LCD; confirm panel timing on OPD2511)
   gSiliciumPkgTokenSpaceGuid.PcdFrameBufferWidth|3392
   gSiliciumPkgTokenSpaceGuid.PcdFrameBufferHeight|2400
   gSiliciumPkgTokenSpaceGuid.PcdFrameBufferColorDepth|32
 
   # UniXNU AdvancedLogDxe QR export device model identifier
-  gUniXNUPkgTokenSpaceGuid.PcdUniXNUDeviceModel|"opd2512"
+  gUniXNUPkgTokenSpaceGuid.PcdUniXNUDeviceModel|"opd2511"
 
   # Capture DEBUG_INFO (UniXNU / DarwinBoot logs) alongside WARN/ERROR/LOAD in AdvancedLogger
   gEfiMdePkgTokenSpaceGuid.PcdDebugPrintErrorLevel|0x8000004F
@@ -59,9 +59,9 @@
   gQcomPkgTokenSpaceGuid.PcdPlatformType|"LA"
 
 [LibraryClasses]
-  # Memory & QCOM Board Libraries (OPD2512-specific overrides)
-  MemoryMapLib|opd2512Pkg/Library/MemoryMapLib/MemoryMapLib.inf
-  ConfigurationMapLib|opd2512Pkg/Library/ConfigurationMapLib/ConfigurationMapLib.inf
+  # Memory & QCOM Board Libraries (OPD2511-specific overrides)
+  MemoryMapLib|opd2511Pkg/Library/MemoryMapLib/MemoryMapLib.inf
+  ConfigurationMapLib|opd2511Pkg/Library/ConfigurationMapLib/ConfigurationMapLib.inf
 
   # UniXNU & FDT Libraries
   HobLib|MdePkg/Library/DxeHobLib/DxeHobLib.inf

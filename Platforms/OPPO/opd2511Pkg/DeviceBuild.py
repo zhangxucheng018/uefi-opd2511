@@ -15,10 +15,10 @@ from edk2toolext.invocables.edk2_parse import ParseSettingsManager
 
 
 class CommonPlatform ():
-    PackagesSupported = ("opd2512Pkg")
+    PackagesSupported = ("opd2511Pkg")
     ArchSupported = ("AARCH64")
     TargetsSupported = ("DEBUG", "RELEASE")
-    Scopes = ('opd2512', 'gcc_aarch64_linux', 'edk2-build')
+    Scopes = ('opd2511', 'gcc_aarch64_linux', 'edk2-build')
     WorkspaceRoot = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
     PackagesPath = (
         "Platforms/OPPO",
@@ -80,10 +80,10 @@ class SettingsManager (UpdateSettingsManager, SetupSettingsManager, PrEvalSettin
         return build_these_packages
 
     def GetPlatformDscAndConfig (self) -> tuple:
-        return ("opd2512Pkg/opd2512.dsc", {})
+        return ("opd2511Pkg/opd2511.dsc", {})
 
     def GetName (self):
-        return "opd2512"
+        return "opd2511"
 
     def GetPackagesPath (self):
         return CommonPlatform.PackagesPath
@@ -113,14 +113,14 @@ class PlatformBuilder (UefiBuilder, BuildSettingsManager):
         return CommonPlatform.Scopes
 
     def GetName (self):
-        return "opd2512Pkg"
+        return "opd2511Pkg"
 
     def GetLoggingLevel (self, loggerType):
         return 20
 
     def SetPlatformEnv (self):
-        self.env.SetValue ("PRODUCT_NAME", "opd2512", "Platform Hardcoded")
-        self.env.SetValue ("ACTIVE_PLATFORM", "opd2512Pkg/opd2512.dsc", "Platform Hardcoded")
+        self.env.SetValue ("PRODUCT_NAME", "opd2511", "Platform Hardcoded")
+        self.env.SetValue ("ACTIVE_PLATFORM", "opd2511Pkg/opd2511.dsc", "Platform Hardcoded")
         self.env.SetValue ("TARGET_ARCH", "AARCH64", "Platform Hardcoded")
         self.env.SetValue ("TOOL_CHAIN_TAG", "CLANGPDB", "set default to clangpdb")
         self.env.SetValue ("EMPTY_DRIVE", "FALSE", "Default to false")
